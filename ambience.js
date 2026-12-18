@@ -4,7 +4,7 @@
   if (!button) return;
   if (!Audio) { button.hidden = true; return; }
 
-  let audio, master, enabled = true, sleep, nextCall, ready = false;
+  let audio, master, enabled = false, sleep, nextCall, ready = false;
   const range = (lo, hi) => lo + Math.random() * (hi - lo);
 
   // A shared gain per track also adjusts sounds that are already playing.
@@ -151,5 +151,4 @@
   }
   document.addEventListener('click', unlock, true);
   document.addEventListener('keydown', unlock, true);
-  start();
 })();
