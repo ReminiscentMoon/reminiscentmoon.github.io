@@ -53,6 +53,15 @@ body.collection{height:auto;min-height:100svh;overflow:auto}
 .collection dl{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:10px 16px;padding:16px 0;border-block:2px solid #dfac55}
 .collection dd{margin:0}
 .collection .inquire{max-width:100%;white-space:normal;text-align:center}
+.collection .overview{margin:0 0 36px}
+.collection .pack-link{text-decoration:underline;text-underline-offset:.16em;color:#075977}
+.collection article:has(input:not(:placeholder-shown)) .overview{display:none}
+@media(max-width:1000px){
+  .collection .pack.overview{grid-template-columns:1fr;gap:18px}
+  .collection .overview a{grid-column:1;justify-self:start}
+  .collection .overview img{max-height:300px;object-fit:cover}
+  .collection .overview p{max-width:none}
+}
 
 @media(max-width:900px){
   .collection .detail{grid-template-columns:1fr;gap:30px}

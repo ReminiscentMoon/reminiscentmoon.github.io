@@ -82,6 +82,10 @@ async function navigate(url, restore) {
     }
     activePath = url.pathname;
     document.title = page.querySelector('title').textContent;
+    for (const meta of page.querySelectorAll('link[rel="canonical"],meta[name="description"],meta[property^="og:"]')) {
+      const attr = meta.hasAttribute('property') ? 'property' : meta.hasAttribute('rel') ? 'rel' : 'name';
+      document.head.querySelector(`[${attr}="${meta.getAttribute(attr)}"]`)?.replaceWith(meta);
+    }
     document.body.classList.toggle('collection', content.matches('article'));
     $('dialog')?.remove();
     $('header').replaceWith(header);
