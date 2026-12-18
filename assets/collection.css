@@ -1,0 +1,79 @@
+body.collection{height:auto;min-height:100svh;overflow:auto}
+.collection article{
+  --ink:#09195d;
+  --sand:#fff5ce;
+  --pixel-shadow:-2px -2px var(--ink),2px -2px var(--ink),-2px 2px var(--ink),2px 2px var(--ink),0 4px var(--ink);
+  width:min(88%,1280px);margin:clamp(36px,6vh,90px) auto;padding-bottom:max(6vh,44px);
+  color:#10245e;font-size:clamp(17px,1.24vw,21px)
+}
+.collection article :is(h1,h2,.label,.trail,.entry,dt,input){font-family:Pixel,monospace;font-weight:700}
+.collection article h1{font-size:clamp(32px,4vw,65px);line-height:1.07;color:var(--ink);margin:7px 0 0}
+.collection :is(.intro,.trail){
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  color:white;text-shadow:var(--pixel-shadow);font-size:clamp(19px,1.55vw,25px);margin-bottom:32px
+}
+.collection .intro h1{color:#ffdf69;text-shadow:var(--pixel-shadow),2px 6px #053495}
+.collection :is(.intro,.trail) a:is(:hover,:focus-visible){color:#ffe376}
+.collection .intro input{
+  font-size:18px;color:var(--ink);background:#fffefa;border:3px solid var(--ink);
+  border-radius:0;box-shadow:inset 3px 3px #bfdef0,0 3px #1558ad;
+  width:min(100%,245px);padding:10px 14px
+}
+.collection .intro input::placeholder{color:#3d5682;opacity:1}
+.collection .intro input:focus-visible{outline:3px solid #ffe376}
+.collection :is(.pack,.entry,.detail>div,[role=status]){
+  background:var(--sand);
+  box-shadow:inset 0 0 0 3px #fffdf2,0 0 0 3px var(--ink),0 4px #e79939,0 7px var(--ink)
+}
+.collection :is(.pack,.detail>div,[role=status]){padding:clamp(16px,1.9vw,30px)}
+.collection [role=status]{width:fit-content}
+.collection .packs{list-style:none;display:grid;gap:24px;padding:0;margin:0}
+.collection .pack{display:grid;grid-template-columns:28% 1fr auto;align-items:center;gap:clamp(18px,2.5vw,40px)}
+.collection .pack img{box-shadow:0 0 0 3px var(--ink)}
+.collection .pack h2{color:var(--ink);font-size:clamp(24px,2.4vw,38px);margin:0}
+.collection .pack p{line-height:1.45;margin:8px 0 0;max-width:54ch}
+.collection .pack a{white-space:nowrap}
+.collection .pack a span{margin-left:.4em}
+
+.collection .entries{display:flex;flex-wrap:wrap;gap:36px 26px}
+.collection .entry{flex:var(--ratio) 1 0%;min-width:34%;padding-bottom:16px}
+.collection .entries:has(.entry[hidden]) .entry{max-width:640px}
+.collection article img{display:block;width:100%;height:auto}
+.collection .entry img{box-shadow:0 3px var(--ink)}
+.collection .entry strong{display:block;font-size:clamp(21px,2vw,32px);line-height:1.15;margin:16px 16px 4px}
+.collection .entry small{display:block;margin:0 16px}
+.collection :is(.entry small,.detail .label,dt){font-size:clamp(16px,1.2vw,20px);color:#075977}
+.collection .entry:is(:hover,:focus-visible){color:var(--ink);background:#ffdf69}
+.collection .detail{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:5%}
+.collection .photo{cursor:zoom-in}
+.collection .photo img{width:auto;max-width:100%;max-height:70vh;margin:auto;box-shadow:0 0 0 3px var(--ink),0 5px var(--ink)}
+.collection :is(.photo,.entry):is(:hover,:focus-visible) img{outline:3px solid #ffe376;outline-offset:-3px}
+.collection .detail h1{font-size:clamp(30px,3vw,48px)}
+.collection .detail p{line-height:1.45}
+.collection dl{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:10px 16px;padding:16px 0;border-block:2px solid #dfac55}
+.collection dd{margin:0}
+.collection .inquire{max-width:100%;white-space:normal;text-align:center}
+
+@media(max-width:900px){
+  .collection .detail{grid-template-columns:1fr;gap:30px}
+  .collection .intro{flex-direction:column;align-items:start}
+  .collection .trail{font-size:17px;gap:10px}
+}
+@media(max-width:760px){
+  .collection .pack{grid-template-columns:32% 1fr;align-items:start;gap:12px 16px}
+  .collection .pack h2{font-size:21px}
+  .collection .pack a{grid-column:2;justify-self:start;font-size:17px}
+}
+@media(max-width:650px){
+  .collection article{width:90%}
+  .collection .entry{flex-basis:100%}
+  .collection .trail a:last-child{text-align:right}
+}
+.collection article img.pack-art{width:clamp(104px,10vw,154px);box-shadow:none;image-rendering:pixelated}
+.collection .pack h2{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px}
+.collection .intro .pack-art{margin-right:auto}
+@media(max-width:900px){
+ .collection .intro:has(.pack-art){display:grid;grid-template-columns:1fr auto;align-items:center}
+ .collection .intro input{grid-column:1/-1}
+ .collection article img.pack-art{width:84px}
+}
