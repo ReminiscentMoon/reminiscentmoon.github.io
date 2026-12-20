@@ -17,7 +17,13 @@ header{position:relative;z-index:2;justify-content:space-between;padding:clamp(8
 .brand{font-size:max(15px,.86em);gap:.4em;white-space:nowrap}
 .brand img{width:2em}
 nav{gap:3.35vw;padding-bottom:.25em}
-nav a,.brand{position:relative;paint-order:stroke fill}
+nav a,.brand{position:relative}
+header,header .menu{
+ -webkit-text-stroke:0;letter-spacing:.035em;
+ --up:calc(-1 * var(--edge));
+ text-shadow:var(--up) 0 var(--navy),var(--edge) 0 var(--navy),
+  0 var(--up) var(--navy),0 var(--edge) var(--navy),0 calc(1.5 * var(--edge)) var(--navy)
+}
 body:not(.collection) nav a:first-child:after,nav a[aria-current]:after{content:'✦';color:#ffdd4c;position:absolute;top:80%;left:50%;transform:translateX(-50%);font-size:.86em}
 header a:hover,.menu:hover{color:var(--gold)}
 .menu{display:none}
